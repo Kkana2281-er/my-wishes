@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For You!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+        .main-box {
+            max-width: 500px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border: 2px solid #fff;
+        }
+        h1 {
+            color: #ff0844;
+            font-size: 28px;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        h2 {
+            color: #2a5298;
+            font-size: 20px;
+        }
+        img.main-gif {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .form-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ff0844;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            text-align: center;
+            outline: none;
+        }
+        button.create-btn {
+            background: #ff0844;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 10px rgba(255, 8, 68, 0.3);
+            transition: 0.3s;
+        }
+        button.create-btn:active {
+            transform: scale(0.95);
+        }
+        .share-section {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e6fdf2;
+            border-radius: 15px;
+            border: 2px dashed #00c6ff;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-box">
+        <h1 id="userName">Kisi Ne</h1>
+        <h2>Aapke liye kuch special bheja hai! 🎉</h2>
+        
+        <img class="main-gif" src="https://media.giphy.com/media/26FPpSuhgHvU6hP32/giphy.gif" alt="Celebration GIF">
+
+        <div class="form-section">
+            <h3>👇 Apna naam likhein aur doston ko bhejein 👇</h3>
+            <input type="text" id="nameInput" placeholder="Yahan Apna Naam Daalein..." autocomplete="off">
+            <br>
+            <button class="create-btn" onclick="generateLink()">Link Banayein ✨</button>
+            
+            <div id="shareLinkContainer" class="share-section">
+                <p style="color: #000; font-weight: bold;">Aapka Link Ready Hai! 🚀</p>
+                <a id="whatsappShareBtn" class="whatsapp-btn" href="#" target="_blank">
+                    Share on WhatsApp 🟢
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check URL for Name (?source=Name)
+        const urlParams = new URLSearchParams(window.location.search);
+        const sourceName = urlParams.get('source');
+
+        if (sourceName) {
+            document.getElementById('userName').innerText = sourceName + " Ki Taraf Se";
+            document.title = sourceName + " has a surprise for you!";
+        }
+
+        // Link Generation & WhatsApp Share logic
+        function generateLink() {
+            const name = document.getElementById('nameInput').value;
+            if (name.trim() === "") {
+                alert("Please apna naam likhein!");
+                return;
+            }
+            
+            // Get base URL
+            const baseUrl = window.location.origin + window.location.pathname;
+            // Create new URL with user's name
+            const newLink = baseUrl + "?source=" + encodeURIComponent(name);
+            
+            // WhatsApp Share Message Text
+            const shareText = encodeURIComponent("Dekho maine tumhare liye kya bheja hai! Jaldi is blue line par click karke dekho 👇\n\n" + newLink);
+            
+            // Update WhatsApp Button Link
+            const waBtn = document.getElementById('whatsappShareBtn');
+            waBtn.href = "whatsapp://send?text=" + shareText;
+            
+            // Show Share Section
+            document.getElementById('shareLinkContainer').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
